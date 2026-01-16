@@ -16,15 +16,17 @@ export default function BottomNav() {
                 <span className="text-[10px] font-medium">Home</span>
             </Link>
 
-            <button className="flex flex-col items-center gap-1 text-[#691b31] hover:text-[#691b31]">
-                <Search className="h-6 w-6" />
+            <Link href="/search" className={`flex flex-col items-center gap-1 ${isActive('/search') ? 'text-[#691b31]' : 'text-[#691b31] hover:text-[#691b31]'}`}>
+                <Search className={`h-6 w-6 ${isActive('/search') ? 'stroke-[3px]' : ''}`} />
                 <span className="text-[10px] font-medium">Search</span>
-            </button>
+            </Link>
 
             <div className="relative -top-5">
-                <button className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-[#691b31] text-white shadow-lg ring-4 ring-white">
-                    <span className="text-sm font-bold">Sell</span>
-                </button>
+                <Link href="/sell">
+                    <button className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-[#691b31] text-white shadow-lg ring-4 ring-white">
+                        <span className="text-sm font-bold">Sell</span>
+                    </button>
+                </Link>
             </div>
 
             <button className="flex flex-col items-center gap-1 text-[#691b31] hover:text-[#691b31]">
