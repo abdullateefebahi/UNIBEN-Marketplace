@@ -31,9 +31,15 @@ export default function ProductPage() {
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
     const [cartState, setCartState] = useState<'idle' | 'adding' | 'added'>('idle');
+    const [isSignedIn, setIsSignedIn] = useState(false);
 
     useEffect(() => {
         let isMounted = true;
+
+        const checkAuth = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (isMounted) setIsSignedIn(!!user);
+        };
 
         const fetchProduct = async () => {
             if (!id) return;
@@ -61,6 +67,7 @@ export default function ProductPage() {
             }
         };
 
+        checkAuth();
         fetchProduct();
 
         return () => {
@@ -69,6 +76,12 @@ export default function ProductPage() {
     }, [id, supabase]);
 
     const handleAddToCart = () => {
+        if (!isSignedIn) {
+            alert("You must be signed in to add items to your cart.");
+            router.push("/signin");
+            return;
+        }
+
         setCartState('adding');
 
         // Save to local storage

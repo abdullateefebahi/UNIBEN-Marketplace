@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/utilities/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function SignIn() {
     const supabase = createClient();
@@ -31,7 +32,15 @@ export default function SignIn() {
     };
 
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-white px-6">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-white px-6 relative dark:bg-black">
+            {/* Back Button */}
+            <button
+                onClick={() => router.back()}
+                className="absolute top-6 left-6 rounded-full bg-gray-50 p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:bg-neutral-900 dark:text-gray-300"
+            >
+                <ArrowLeft className="h-6 w-6" />
+            </button>
+
             <div className="flex w-full max-w-sm flex-col items-center gap-8">
                 {/* Header Text */}
                 <div className="text-center">
@@ -51,7 +60,7 @@ export default function SignIn() {
                             placeholder="UNIBEN Email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
+                            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] dark:bg-neutral-900 dark:border-neutral-800 dark:text-white"
                             required
                         />
                     </div>
@@ -77,12 +86,12 @@ export default function SignIn() {
 
                 {/* Divider (Optional if we keep Google) */}
                 <div className="relative flex w-full items-center justify-center">
-                    <div className="absolute w-full border-t border-gray-200"></div>
-                    <span className="relative bg-white px-2 text-xs text-gray-500">OR</span>
+                    <div className="absolute w-full border-t border-gray-200 dark:border-gray-800"></div>
+                    <span className="relative bg-white px-2 text-xs text-gray-500 dark:bg-black dark:text-gray-400">OR</span>
                 </div>
 
                 {/* Google Button */}
-                <button className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50">
+                <button className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:bg-neutral-900 dark:border-neutral-800 dark:text-gray-200 dark:hover:bg-neutral-800">
                     <svg className="h-5 w-5" viewBox="0 0 24 24">
                         <path
                             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
