@@ -26,7 +26,7 @@ export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const categories = ["All", "Ugbowo", "Ekehuan", "Ekosodin", "BDPA"];
+  const categories = ["All", "Electronics", "Textbooks", "Hostel Gear", "Accessories", "Services"];
 
   useEffect(() => {
     let isMounted = true;
@@ -39,12 +39,8 @@ export default function Home() {
           .select('*')
           .order('created_at', { ascending: false });
 
-        // Filter by location if not "All" (assuming location maps to these categories for now, 
-        // or we might need a separate location filter vs category logic)
-        // For now, let's treat the category tabs on home as 'Campus' locations based on the names provided.
         if (activeCategory !== 'All') {
-          // Basic text search on location column for the campus name
-          query = query.ilike('location', `%${activeCategory}%`);
+          query = query.eq('category', activeCategory);
         }
 
         const { data, error } = await query;
@@ -114,7 +110,7 @@ export default function Home() {
         )}
       </main>
 
-      <Link href="/cart" className="fixed bottom-24 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#691b31] text-white shadow-xl hover:bg-[#5a172a] transition-all active:scale-95">
+      <Link href="/cart" className="fixed bottom-24 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#9f1239] text-white shadow-xl hover:bg-[#5a172a] transition-all active:scale-95">
         <ShoppingCart className="h-6 w-6" />
       </Link>
       <BottomNav />

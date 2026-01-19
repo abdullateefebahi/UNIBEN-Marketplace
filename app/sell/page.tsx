@@ -4,12 +4,12 @@ import { useEffect, useState, useRef } from "react";
 import React from 'react';
 import { useRouter } from "next/navigation";
 import { Camera, FileText, Smartphone, Home, Briefcase, Package } from "lucide-react";
-import Header from "../components/Header";
+
 import BottomNav from "../components/BottomNav";
 import { createClient } from "@/utilities/supabase/client";
 
 export default function SellPage() {
-    const supabase = createClient();
+    const [supabase] = useState(() => createClient());
     const router = useRouter();
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -145,11 +145,13 @@ export default function SellPage() {
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-gray-50 pb-20">
-            <Header />
+        <div className="flex min-h-screen flex-col bg-white pb-20">
+            {/* Custom Header for Sell Page */}
+            <header className="sticky top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white px-4 py-4 shadow-sm">
+                <h1 className="text-xl font-bold text-[#9f1239]">Sell Your Item</h1>
+            </header>
 
             <main className="flex-1 px-4 py-6">
-                <h2 className="mb-6 text-xl font-bold text-[#691b31]">Sell Your Item</h2>
 
                 {userFullName && (
                     <div className="mb-4 text-sm text-gray-600">
@@ -167,7 +169,7 @@ export default function SellPage() {
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="e.g. Sharp Casio Calculator"
-                            className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                            className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                         />
                     </div>
 
@@ -181,7 +183,7 @@ export default function SellPage() {
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="Briefly describe..."
-                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                             />
                         </div>
                         <div className="flex-1 space-y-1">
@@ -192,7 +194,7 @@ export default function SellPage() {
                                 value={price}
                                 onChange={(e) => setPrice(e.target.value)}
                                 placeholder="0.00"
-                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                             />
                         </div>
                     </div>
@@ -204,7 +206,7 @@ export default function SellPage() {
                             <select
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
-                                className="w-full appearance-none rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                                className="w-full appearance-none rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                             >
                                 {categories.map((cat) => (
                                     <option key={cat} value={cat}>{cat}</option>
@@ -220,7 +222,7 @@ export default function SellPage() {
                     <div className="space-y-2">
                         <div className="flex items-center justify-between">
                             <label className="text-xs font-bold text-gray-900">Upload Photos</label>
-                            <span className="text-xs text-[#691b31] font-medium">More...</span>
+                            <span className="text-xs text-[#9f1239] font-medium">More...</span>
                         </div>
                         <input
                             type="file"
@@ -232,7 +234,7 @@ export default function SellPage() {
                         <button
                             type="button"
                             onClick={handleUploadClick}
-                            className={`flex h-32 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-white text-gray-400 hover:border-[#691b31] hover:text-[#691b31] relative overflow-hidden`}
+                            className={`flex h-32 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-white text-gray-400 hover:border-[#9f1239] hover:text-[#9f1239] relative overflow-hidden`}
                         >
                             {imagePreview ? (
                                 <img src={imagePreview} alt="Preview" className="h-full w-full object-cover" />
@@ -255,7 +257,7 @@ export default function SellPage() {
                                     required
                                     value={location}
                                     onChange={(e) => setLocation(e.target.value)}
-                                    className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                                    className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                                 />
                             </div>
                             <div className="space-y-1">
@@ -265,7 +267,7 @@ export default function SellPage() {
                                     value={hall}
                                     onChange={(e) => setHall(e.target.value)}
                                     placeholder="e.g Hall 3"
-                                    className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                                    className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                                 />
                             </div>
                         </div>
@@ -275,7 +277,7 @@ export default function SellPage() {
                     <button
                         type="submit"
                         disabled={uploading}
-                        className="mt-4 w-full rounded-xl bg-[#691b31] py-4 text-center font-bold text-white shadow-lg transition-transform active:scale-[0.98] disabled:opacity-50"
+                        className="mt-4 w-full rounded-xl bg-[#9f1239] py-4 text-center font-bold text-white shadow-lg transition-transform active:scale-[0.98] disabled:opacity-50"
                     >
                         {uploading ? "Selling..." : "Sell Item"}
                     </button>

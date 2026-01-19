@@ -35,11 +35,11 @@ export default function SignIn() {
             <div className="flex w-full max-w-sm flex-col items-center gap-8">
                 {/* Header Text */}
                 <div className="text-center">
-                    <h1 className="text-3xl font-bold text-[#691b31]">
-                        Welcome Back
+                    <h1 className="text-3xl font-bold text-[#9f1239]">
+                        Welcome
                     </h1>
                     <p className="mt-2 text-sm text-gray-500">
-                        Sign in to continue to UNIBEN Market
+                        Sign in to continue to UniMart
                     </p>
                 </div>
 
@@ -51,7 +51,7 @@ export default function SignIn() {
                             placeholder="UNIBEN Email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                             required
                         />
                     </div>
@@ -61,7 +61,7 @@ export default function SignIn() {
                             placeholder="Password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31]"
+                            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239]"
                             required
                         />
                     </div>
@@ -69,7 +69,7 @@ export default function SignIn() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="flex w-full items-center justify-center gap-3 rounded-lg bg-[#691b31] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                        className="flex w-full items-center justify-center gap-3 rounded-lg bg-[#9f1239] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                         {loading ? "Signing in..." : "Continue with UNIBEN email"}
                     </button>
@@ -107,7 +107,7 @@ export default function SignIn() {
                 {/* Footer */}
                 <div className="text-sm text-gray-500">
                     Don&apos;t have an account?{" "}
-                    <Link href="/signup" className="text-[#691b31] hover:underline">
+                    <Link href="/signup" className="text-[#9f1239] hover:underline">
                         Sign up
                     </Link>
                 </div>

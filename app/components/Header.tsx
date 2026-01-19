@@ -11,11 +11,11 @@ export default function Header() {
   const hideSearch = pathname === '/search' || pathname === '/sell';
 
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between px-4 py-4 text-white shadow-md bg-[#691b31]">
+    <header className="sticky top-0 z-50 flex items-center justify-between px-4 py-4 text-white bg-gradient-to-r from-[#be123c] to-[#881337]">
       <Link href="/" className="flex items-center gap-2">
         <Image src="/logo-white.svg" alt="Logo" width={32} height={32} />
         <h1 className="text-2xl font-bold tracking-wide">
-          UNIBEN <span className="font-light">Market</span>
+          UniMart
         </h1>
       </Link>
       {!hideSearch && (

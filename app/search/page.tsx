@@ -20,7 +20,7 @@ interface Product {
 }
 
 export default function SearchPage() {
-    const supabase = createClient();
+    const [supabase] = useState(() => createClient());
     const [searchQuery, setSearchQuery] = useState("");
     const [campus, setCampus] = useState<string>("Ugbowo");
     const [minPrice, setMinPrice] = useState("");
@@ -93,13 +93,13 @@ export default function SearchPage() {
             <main className="flex-1 px-4 py-4 space-y-6">
                 {/* Search Input */}
                 <div className="relative">
-                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[#691b31]" />
+                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[#9f1239]" />
                     <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search by name or product ID..."
-                        className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31] shadow-sm placeholder:text-gray-500"
+                        className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm placeholder:text-gray-500"
                         onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                     />
                 </div>
@@ -113,7 +113,7 @@ export default function SearchPage() {
                                 key={c}
                                 onClick={() => setCampus(c)}
                                 className={`flex-1 min-w-[80px] rounded-lg border py-3 text-sm font-medium shadow-sm transition-colors ${campus === c
-                                    ? "bg-[#691b31] border-[#691b31] text-white"
+                                    ? "bg-[#9f1239] border-[#9f1239] text-white"
                                     : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"
                                     }`}
                             >
@@ -156,14 +156,14 @@ export default function SearchPage() {
                                 value={minPrice}
                                 onChange={(e) => setMinPrice(e.target.value)}
                                 placeholder="Min Price (₦)"
-                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31] shadow-sm"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm"
                             />
                         </div>
                         <div className="flex-1">
                             <select
                                 value={condition}
                                 onChange={(e) => setCondition(e.target.value)}
-                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#691b31] focus:ring-1 focus:ring-[#691b31] shadow-sm appearance-none"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm appearance-none"
                             >
                                 <option value="Used">Used</option>
                                 <option value="New">New</option>
@@ -176,7 +176,7 @@ export default function SearchPage() {
                 <div className="mt-8 flex items-center justify-between gap-4 pt-4">
                     <button
                         onClick={handleSearch}
-                        className="flex-1 rounded-full bg-[#691b31] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#691b31]/20 hover:bg-[#5a172a] active:scale-[0.98] transition-all"
+                        className="flex-1 rounded-full bg-[#9f1239] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#9f1239]/20 hover:bg-[#5a172a] active:scale-[0.98] transition-all"
                     >
                         {loading ? 'Searching...' : 'Apply Filters'}
                     </button>
@@ -189,7 +189,7 @@ export default function SearchPage() {
                             setResults([]);
                             setHasSearched(false);
                         }}
-                        className="flex-1 rounded-full border-none py-3.5 text-sm font-bold text-[#691b31] hover:bg-red-50 transition-colors"
+                        className="flex-1 rounded-full border-none py-3.5 text-sm font-bold text-[#9f1239] hover:bg-red-50 transition-colors"
                     >
                         Clear Filters
                     </button>

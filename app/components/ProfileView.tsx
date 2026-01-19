@@ -38,15 +38,26 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
     return (
         <div className="flex min-h-screen flex-col bg-gray-50 pb-20">
             {/* Header Section */}
-            <div className="relative flex h-64 flex-col items-center justify-center bg-[#691b31] text-white">
+            <div className="relative flex h-64 flex-col items-center justify-center bg-gradient-to-r from-[#be123c] to-[#881337] text-white">
                 {!isSignedIn && (
                     <div className="absolute right-4 top-4">
                         <Link
                             href="/signin"
-                            className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#691b31] shadow-md transition-colors hover:bg-gray-100"
+                            className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#be123c] shadow-md transition-colors hover:bg-gray-100"
                         >
                             Sign In
                         </Link>
+                    </div>
+                )}
+
+                {isSignedIn && (
+                    <div className="absolute right-4 top-4">
+                        <button
+                            onClick={onLogout}
+                            className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#be123c] shadow-md transition-colors hover:bg-gray-100"
+                        >
+                            Sign Out
+                        </button>
                     </div>
                 )}
 
@@ -73,7 +84,7 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
                             <>
                                 <button
                                     onClick={() => fileInputRef.current?.click()}
-                                    className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#691b31] shadow-lg transition-transform hover:scale-110 active:scale-95 z-20"
+                                    className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#be123c] shadow-lg transition-transform hover:scale-110 active:scale-95 z-20"
                                     title="Change Profile Picture"
                                 >
                                     <Camera className="h-4 w-4" />
@@ -94,7 +105,7 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
 
                     <div className="text-center">
                         <h1 className="text-xl font-bold">{isSignedIn && profile?.full_name ? profile.full_name : "Guest User"}</h1>
-                        <p className="text-sm font-light opacity-80">{isSignedIn && profile?.email ? profile.email : "Welcome to Uniben Market"}</p>
+                        <p className="text-sm font-light opacity-80">{isSignedIn && profile?.email ? profile.email : "Welcome to UniMart"}</p>
                         {isSignedIn && profile?.campus && (
                             <span className="mt-1 inline-block rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
                                 {profile.campus} Campus
@@ -149,10 +160,10 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
                     <span className="text-sm font-medium text-gray-700">Transaction History</span>
                 </button>
 
-                <button className="flex w-full items-center gap-4 p-4 transition-colors hover:bg-gray-50">
+                <Link href="/preferences" className="flex w-full items-center gap-4 p-4 transition-colors hover:bg-gray-50">
                     <Settings className="h-5 w-5 text-gray-600" />
                     <span className="text-sm font-medium text-gray-700">Preferences</span>
-                </button>
+                </Link>
             </div>
 
             {/* Active Listings */}
@@ -168,17 +179,7 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
             </div>
 
             {/* Logout Button */}
-            {isSignedIn && (
-                <div className="mt-8 px-6">
-                    <button
-                        onClick={onLogout}
-                        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D32F2F] py-3 text-sm font-bold text-white shadow-sm transition-opacity hover:opacity-90"
-                    >
-                        <LogOut className="h-4 w-4" />
-                        Log Out
-                    </button>
-                </div>
-            )}
+
         </div>
     );
 }

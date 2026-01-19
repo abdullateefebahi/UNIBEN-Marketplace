@@ -3,9 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #333333;
-  --primary: #691b31;
+  --primary: #9f1239;
   --accent: #f5f5f5;
   --overlay: rgba(0, 0, 0, 0.5);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {

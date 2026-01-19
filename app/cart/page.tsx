@@ -48,14 +48,14 @@ export default function CartPage() {
                     <Link href="/" className="rounded-full bg-white p-2 shadow-sm text-gray-700">
                         <ArrowLeft className="h-5 w-5" />
                     </Link>
-                    <h2 className="text-xl font-bold text-[#691b31]">My Cart ({cartItems.length})</h2>
+                    <h2 className="text-xl font-bold text-[#9f1239]">My Cart ({cartItems.length})</h2>
                 </div>
 
                 {cartItems.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-20 text-gray-400">
                         <ShoppingBag className="h-16 w-16 mb-4 opacity-20" />
                         <p>Your cart is empty.</p>
-                        <Link href="/" className="mt-4 font-bold text-[#691b31] hover:underline">
+                        <Link href="/" className="mt-4 font-bold text-[#9f1239] hover:underline">
                             Start Shopping
                         </Link>
                     </div>
@@ -77,7 +77,7 @@ export default function CartPage() {
                                         <span className="text-xs text-gray-500">{item.category}</span>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="font-bold text-[#691b31]">{formatPrice(item.price)}</span>
+                                        <span className="font-bold text-[#9f1239]">{formatPrice(item.price)}</span>
                                         <button
                                             onClick={() => removeFromCart(item.id)}
                                             className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors"
@@ -92,9 +92,9 @@ export default function CartPage() {
                         <div className="mt-8 rounded-xl bg-white p-5 shadow-sm border border-gray-100">
                             <div className="flex justify-between items-center mb-4">
                                 <span className="font-bold text-gray-700">Total</span>
-                                <span className="text-xl font-bold text-[#691b31]">{formatPrice(totalPrice)}</span>
+                                <span className="text-xl font-bold text-[#9f1239]">{formatPrice(totalPrice)}</span>
                             </div>
-                            <button className="w-full rounded-xl bg-[#691b31] py-4 font-bold text-white shadow-lg active:scale-[0.98] transition-transform">
+                            <button className="w-full rounded-xl bg-[#9f1239] py-4 font-bold text-white shadow-lg active:scale-[0.98] transition-transform">
                                 Checkout
                             </button>
                         </div>

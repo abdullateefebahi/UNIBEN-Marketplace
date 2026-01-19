@@ -26,7 +26,7 @@ interface Product {
 export default function ProductPage() {
     const { id } = useParams();
     const router = useRouter();
-    const supabase = createClient();
+    const [supabase] = useState(() => createClient());
 
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
@@ -149,13 +149,13 @@ export default function ProductPage() {
                 <div className="px-5 py-6">
                     <div className="mb-2 flex items-start justify-between">
                         <h1 className="text-2xl font-bold text-gray-900 leading-tight">{product.title}</h1>
-                        <span className="shrink-0 rounded-full bg-[#691b31]/10 px-3 py-1 text-xs font-bold text-[#691b31]">
+                        <span className="shrink-0 rounded-full bg-[#9f1239]/10 px-3 py-1 text-xs font-bold text-[#9f1239]">
                             {product.category}
                         </span>
                     </div>
 
                     <div className="mb-6">
-                        <p className="text-2xl font-bold text-[#691b31]">{formatPrice(product.price)}</p>
+                        <p className="text-2xl font-bold text-[#9f1239]">{formatPrice(product.price)}</p>
                         {/* Location */}
                         <div className="mt-2 flex items-center gap-1.5 text-sm text-gray-500">
                             <MapPin className="h-4 w-4" />
@@ -208,7 +208,7 @@ export default function ProductPage() {
                         onClick={handleAddToCart}
                         disabled={cartState === 'added'}
                         className={`flex-1 h-12 rounded-full font-bold text-white shadow-md transition-all duration-500 ease-in-out flex items-center justify-center gap-2 overflow-hidden
-                    ${cartState === 'added' ? 'bg-green-600 w-12 grow-0' : 'bg-[#691b31] w-full'}
+                    ${cartState === 'added' ? 'bg-green-600 w-12 grow-0' : 'bg-[#9f1239] w-full'}
                 `}
                     >
                         {cartState === 'idle' && (
