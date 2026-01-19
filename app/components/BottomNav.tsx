@@ -29,10 +29,13 @@ export default function BottomNav() {
                 </Link>
             </div>
 
-            <button className="flex flex-col items-center gap-1 text-[#691b31] hover:text-[#691b31]">
-                <MessageSquare className="h-6 w-6" />
-                <span className="text-[10px] font-medium">Chats</span>
-            </button>
+            <Link href="/store" className={`flex flex-col items-center gap-1 ${isActive('/store') ? 'text-[#691b31]' : 'text-[#691b31] hover:text-[#691b31]'}`}>
+                <div className="h-6 w-6">
+                    {/* Store icon not always standard, using ShoppingBag as proxy or generic store icon */}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={isActive('/store') ? 'fill-current' : ''}><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" /><path d="M2 7h20" /><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 2 10V7" /></svg>
+                </div>
+                <span className="text-[10px] font-medium">Store</span>
+            </Link>
 
             <Link href="/account" className={`flex flex-col items-center gap-1 ${isActive('/account') ? 'text-[#691b31]' : 'text-[#691b31] hover:text-[#691b31]'}`}>
                 <User className={`h-6 w-6 ${isActive('/account') ? 'fill-current' : ''}`} />

@@ -15,14 +15,18 @@ interface UserProfile {
 }
 
 export default function AccountPage() {
-    const supabase = createClient();
+    const [supabase] = useState(() => createClient());
     const router = useRouter();
     const [isSignedIn, setIsSignedIn] = useState(false);
     const [profile, setProfile] = useState<UserProfile | null>(null);
 
     useEffect(() => {
+        let isMounted = true;
+
         const getUser = async () => {
             const { data: { user } } = await supabase.auth.getUser();
+
+            if (!isMounted) return;
 
             if (user) {
                 setIsSignedIn(true);
@@ -34,6 +38,8 @@ export default function AccountPage() {
                     .eq('id', user.id)
                     .single();
 
+                if (!isMounted) return;
+
                 if (data) {
                     setProfile(data as UserProfile);
                 }
@@ -44,6 +50,10 @@ export default function AccountPage() {
         };
 
         getUser();
+
+        return () => {
+            isMounted = false;
+        };
     }, [supabase]);
 
     const handleLogout = async () => {

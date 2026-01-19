@@ -37,9 +37,14 @@ export default function SellPage() {
     ];
 
     useEffect(() => {
+        let isMounted = true;
+
         const fetchUser = async () => {
             try {
                 const { data: { user } } = await supabase.auth.getUser();
+
+                if (!isMounted) return;
+
                 if (user) {
                     setUserId(user.id);
                     const { data: profile } = await supabase
@@ -48,18 +53,24 @@ export default function SellPage() {
                         .eq('id', user.id)
                         .single();
 
+                    if (!isMounted) return;
+
                     if (profile) {
                         setUserFullName(profile.full_name);
                     }
                 }
             } catch (error) {
-                console.error("Error fetching user:", error);
+                if (isMounted) console.error("Error fetching user:", error);
             } finally {
-                setLoading(false);
+                if (isMounted) setLoading(false);
             }
         };
 
         fetchUser();
+
+        return () => {
+            isMounted = false;
+        };
     }, [supabase]);
 
     const handleUploadClick = () => {

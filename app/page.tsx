@@ -1,11 +1,12 @@
-"use client";
-
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createClient } from "@/utilities/supabase/client";
+import { ShoppingCart } from "lucide-react";
 import Header from "./components/Header";
 import CategoryFilter from "./components/CategoryFilter";
 import ProductCard from "./components/ProductCard";
 import BottomNav from "./components/BottomNav";
-import { createClient } from "@/utilities/supabase/client";
+
 
 interface Product {
   id: string; // uuid
@@ -18,7 +19,7 @@ interface Product {
 }
 
 export default function Home() {
-  const supabase = createClient();
+  const [supabase] = useState(() => createClient());
   const [activeCategory, setActiveCategory] = useState("All");
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +27,10 @@ export default function Home() {
   const categories = ["All", "Ugbowo", "Ekehuan", "Ekosodin", "BDPA"];
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchProducts = async () => {
+      setLoading(true);
       try {
         let query = supabase
           .from('products')
@@ -43,19 +47,25 @@ export default function Home() {
 
         const { data, error } = await query;
 
+        if (!isMounted) return;
+
         if (error) throw error;
 
         if (data) {
           setProducts(data);
         }
       } catch (error) {
-        console.error("Error fetching products:", error);
+        if (isMounted) console.error("Error fetching products:", error);
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
 
     fetchProducts();
+
+    return () => {
+      isMounted = false;
+    };
   }, [activeCategory, supabase]);
 
   const formatPrice = (price: number) => {
@@ -88,19 +98,23 @@ export default function Home() {
         ) : (
           <div className="grid grid-cols-2 gap-4">
             {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                title={product.title}
-                price={formatPrice(product.price)}
-                location={product.location} // Or combine with hall: `${product.location} ${product.hall ? `(${product.hall})` : ''}`
-                category={product.category}
-                imageUrl={product.image_url}
-              />
+              <Link key={product.id} href={`/product/${product.id}`}>
+                <ProductCard
+                  title={product.title}
+                  price={formatPrice(product.price)}
+                  location={product.location}
+                  category={product.category}
+                  imageUrl={product.image_url}
+                />
+              </Link>
             ))}
           </div>
         )}
       </main>
 
+      <Link href="/cart" className="fixed bottom-24 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#691b31] text-white shadow-xl hover:bg-[#5a172a] transition-all active:scale-95">
+        <ShoppingCart className="h-6 w-6" />
+      </Link>
       <BottomNav />
     </div>
   );
