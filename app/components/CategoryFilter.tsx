@@ -6,7 +6,7 @@ interface CategoryFilterProps {
 
 export default function CategoryFilter({ categories, activeCategory, onSelectCategory }: CategoryFilterProps) {
     return (
-        <div className="sticky top-[64px] z-40 bg-gray-50">
+        <div className="sticky top-[64px] z-40 bg-gray-50 dark:bg-black">
             {/* Top red section extending from header */}
             <div className="absolute top-0 left-0 right-0 h-[50%] bg-gradient-to-r from-[#be123c] to-[#881337]" />
 
@@ -18,8 +18,8 @@ export default function CategoryFilter({ categories, activeCategory, onSelectCat
                         onClick={() => onSelectCategory(category)}
                         className={`px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-sm
               ${activeCategory === category
-                                ? 'bg-[#be123c] text-white border-2 border-white'
-                                : 'bg-white text-[#be123c] border border-transparent'
+                                ? 'bg-[#be123c] text-white border-2 border-white dark:border-white'
+                                : 'bg-white text-[#be123c] border border-transparent dark:bg-neutral-900'
                             }`}
                     >
                         {category}

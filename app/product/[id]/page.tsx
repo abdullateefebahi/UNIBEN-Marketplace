@@ -129,12 +129,12 @@ export default function ProductPage() {
     }
 
     return (
-        <div className="flex min-h-screen flex-col bg-gray-50 pb-24">
+        <div className="flex min-h-screen flex-col bg-gray-50 pb-24 dark:bg-black">
             <Header />
 
             <main className="flex-1">
                 {/* Back Button & Image Container */}
-                <div className="relative bg-white">
+                <div className="relative bg-white dark:bg-black">
                     <button
                         onClick={() => router.back()}
                         className="absolute left-4 top-4 z-10 rounded-full bg-white/80 p-2 shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
@@ -151,7 +151,7 @@ export default function ProductPage() {
                                 className="h-full w-full object-cover"
                             />
                         ) : (
-                            <div className="flex h-full w-full items-center justify-center text-gray-400">
+                            <div className="flex h-full w-full items-center justify-center text-gray-400 dark:bg-neutral-800">
                                 No Image Available
                             </div>
                         )}
@@ -161,7 +161,7 @@ export default function ProductPage() {
                 {/* Product Details */}
                 <div className="px-5 py-6">
                     <div className="mb-2 flex items-start justify-between">
-                        <h1 className="text-2xl font-bold text-gray-900 leading-tight">{product.title}</h1>
+                        <h1 className="text-2xl font-bold text-gray-900 leading-tight dark:text-white">{product.title}</h1>
                         <span className="shrink-0 rounded-full bg-[#9f1239]/10 px-3 py-1 text-xs font-bold text-[#9f1239]">
                             {product.category}
                         </span>
@@ -181,13 +181,13 @@ export default function ProductPage() {
                     </div>
 
                     {/* Seller Info */}
-                    <div className="mb-6 rounded-xl bg-white p-4 shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div className="mb-6 rounded-xl bg-white p-4 shadow-sm border border-gray-100 flex items-center justify-between dark:bg-neutral-900 dark:border-neutral-800">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 dark:bg-neutral-800 dark:text-gray-400">
                                 <User className="h-5 w-5" />
                             </div>
                             <div>
-                                <p className="text-sm font-bold text-gray-900">
+                                <p className="text-sm font-bold text-gray-900 dark:text-white">
                                     {/* The join query returns an array or object depending on relationship. 
                                   Supabase single() on parent usually returns object for relation if 1:1 or N:1 */
                                         // @ts-ignore
@@ -202,8 +202,8 @@ export default function ProductPage() {
 
                     {/* Description */}
                     <div className="space-y-2">
-                        <h3 className="font-bold text-gray-900">Description</h3>
-                        <p className="text-sm leading-relaxed text-gray-600">
+                        <h3 className="font-bold text-gray-900 dark:text-white">Description</h3>
+                        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                             {product.description}
                         </p>
                     </div>
@@ -211,9 +211,9 @@ export default function ProductPage() {
             </main>
 
             {/* Sticky Bottom Action Bar */}
-            <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white px-5 py-4 pb-8 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+            <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white px-5 py-4 pb-8 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] dark:bg-black dark:border-neutral-800">
                 <div className="flex items-center gap-4">
-                    <button className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50">
+                    <button className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-neutral-800 dark:text-gray-400 dark:hover:bg-neutral-900">
                         <User className="h-6 w-6" /> {/* Chat/Profile placeholder */}
                     </button>
 

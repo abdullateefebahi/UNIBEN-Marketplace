@@ -10,7 +10,7 @@ export default function BottomNav() {
     const isActive = (path: string) => pathname === path;
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between border-t border-gray-200 bg-white px-6 py-2 pb-6 sm:pb-2">
+        <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between border-t border-gray-200 bg-white px-6 py-2 pb-6 sm:pb-2 dark:bg-black dark:border-neutral-800">
             <Link href="/" className={`flex flex-col items-center gap-1 ${isActive('/') ? 'text-[#be123c]' : 'text-[#be123c] hover:text-[#be123c]'}`}>
                 <Home className={`h-6 w-6 ${isActive('/') ? 'fill-current' : ''}`} />
                 <span className="text-[10px] font-medium">Home</span>
@@ -23,7 +23,7 @@ export default function BottomNav() {
 
             <div className="relative -top-5">
                 <Link href="/sell">
-                    <button className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gradient-to-r from-[#be123c] to-[#881337] text-white shadow-lg ring-4 ring-white active:scale-95 transition-transform">
+                    <button className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gradient-to-r from-[#be123c] to-[#881337] text-white shadow-lg ring-4 ring-white active:scale-95 transition-transform dark:ring-black">
                         <span className="text-sm font-bold">Sell</span>
                     </button>
                 </Link>

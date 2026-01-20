@@ -10,9 +10,9 @@ interface ProductCardProps {
 
 export default function ProductCard({ title, price, location, category, imageUrl }: ProductCardProps) {
     return (
-        <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col">
+        <div className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col dark:bg-neutral-900 dark:border-neutral-800">
             {/* Image Handling */}
-            <div className="relative h-40 bg-gray-100 flex items-center justify-center">
+            <div className="relative h-40 bg-gray-100 flex items-center justify-center dark:bg-neutral-800">
                 {imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={imageUrl} alt={title} className="w-full h-full object-cover" />
@@ -30,7 +30,7 @@ export default function ProductCard({ title, price, location, category, imageUrl
                 <span className="self-start px-2 py-0.5 text-[10px] font-semibold text-white bg-[#9f1239] rounded-full mb-1">
                     {category}
                 </span>
-                <h3 className="text-sm font-bold text-gray-800 line-clamp-1">{title}</h3>
+                <h3 className="text-sm font-bold text-gray-800 line-clamp-1 dark:text-white">{title}</h3>
                 <p className="text-sm font-bold text-[#9f1239] mt-0.5">{price}</p>
 
                 <div className="flex items-center mt-2 text-xs text-gray-400 gap-1">

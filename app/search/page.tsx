@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Search as SearchIcon, Briefcase, BookOpen, Monitor, Wrench, Package } from "lucide-react";
-import Header from "../components/Header";
+import Link from "next/link";
 import BottomNav from "../components/BottomNav";
 import { createClient } from "@/utilities/supabase/client";
-import Link from "next/link";
+
 import ProductCard from "../components/ProductCard";
 
 interface Product {
@@ -87,8 +87,10 @@ export default function SearchPage() {
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-gray-50 pb-20">
-            <Header />
+        <div className="flex min-h-screen flex-col bg-gray-50 pb-20 dark:bg-black">
+            <header className="sticky top-0 z-50 flex items-center px-4 py-4 bg-gray-50 dark:bg-black">
+                <h1 className="text-xl font-bold text-gray-900 dark:text-white">Search items and Sellers</h1>
+            </header>
 
             <main className="flex-1 px-4 py-4 space-y-6">
                 {/* Search Input */}
@@ -99,14 +101,14 @@ export default function SearchPage() {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search by name or product ID..."
-                        className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm placeholder:text-gray-500"
+                        className="w-full rounded-lg border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm placeholder:text-gray-500 dark:bg-neutral-900 dark:border-neutral-800 dark:text-white dark:placeholder:text-gray-400"
                         onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                     />
                 </div>
 
                 {/* Campus Filter */}
                 <div className="space-y-3">
-                    <h3 className="font-bold text-gray-900">Campus</h3>
+                    <h3 className="font-bold text-gray-900 dark:text-white">Campus</h3>
                     <div className="flex gap-3 overflow-x-auto pb-1">
                         {["Ugbowo", "Ekehuan", "Ekosodin", "BDPA"].map((c) => (
                             <button
@@ -114,7 +116,7 @@ export default function SearchPage() {
                                 onClick={() => setCampus(c)}
                                 className={`flex-1 min-w-[80px] rounded-lg border py-3 text-sm font-medium shadow-sm transition-colors ${campus === c
                                     ? "bg-[#9f1239] border-[#9f1239] text-white"
-                                    : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"
+                                    : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50 dark:bg-neutral-900 dark:border-neutral-800 dark:text-gray-200 dark:hover:bg-neutral-800"
                                     }`}
                             >
                                 {c}
@@ -125,18 +127,18 @@ export default function SearchPage() {
 
                 {/* Category Filter */}
                 <div className="space-y-3">
-                    <h3 className="font-bold text-gray-900">Category</h3>
+                    <h3 className="font-bold text-gray-900 dark:text-white">Category</h3>
                     <div className="grid grid-cols-3 gap-2">
                         {categories.map((cat, idx) => (
                             <button
                                 key={idx}
-                                className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white py-2 px-1 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 active:bg-gray-100"
+                                className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white py-2 px-1 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 active:bg-gray-100 dark:bg-neutral-900 dark:border-neutral-800 dark:text-gray-200 dark:hover:bg-neutral-800"
                             >
                                 <cat.icon className="h-3.5 w-3.5" />
                                 <span className="truncate">{cat.name}</span>
                             </button>
                         ))}
-                        <button className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white py-2 px-1 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 active:bg-gray-100">
+                        <button className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white py-2 px-1 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 active:bg-gray-100 dark:bg-neutral-900 dark:border-neutral-800 dark:text-gray-200 dark:hover:bg-neutral-800">
                             <Package className="h-3.5 w-3.5" />
                             <span className="truncate">Services</span>
                         </button>
@@ -146,7 +148,7 @@ export default function SearchPage() {
                 {/* Price Range & Condition */}
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                        <h3 className="font-bold text-gray-900">Price Range</h3>
+                        <h3 className="font-bold text-gray-900 dark:text-white">Price Range</h3>
                         <span className="text-sm text-gray-500">Max: Fairly Used</span>
                     </div>
                     <div className="flex gap-3">
@@ -156,17 +158,17 @@ export default function SearchPage() {
                                 value={minPrice}
                                 onChange={(e) => setMinPrice(e.target.value)}
                                 placeholder="Min Price (₦)"
-                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm dark:bg-neutral-900 dark:border-neutral-800 dark:text-white"
                             />
                         </div>
                         <div className="flex-1">
                             <select
                                 value={condition}
                                 onChange={(e) => setCondition(e.target.value)}
-                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#9f1239] focus:ring-1 focus:ring-[#9f1239] shadow-sm appearance-none"
+                                className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-900 outline-none focus:border-[#be123c] focus:ring-1 focus:ring-[#be123c] shadow-sm appearance-none dark:bg-neutral-900 dark:border-neutral-800 dark:text-white hover:border-[#be123c] transition-colors [&>option:checked]:bg-[#be123c] [&>option:checked]:text-white"
                             >
-                                <option value="Used">Used</option>
-                                <option value="New">New</option>
+                                <option value="Used" className="bg-white text-gray-900 dark:bg-neutral-900 dark:text-white">Used</option>
+                                <option value="New" className="bg-white text-gray-900 dark:bg-neutral-900 dark:text-white">New</option>
                             </select>
                         </div>
                     </div>
@@ -198,7 +200,7 @@ export default function SearchPage() {
                 {/* Results Section */}
                 {hasSearched && (
                     <div className="mt-8">
-                        <h3 className="mb-4 font-bold text-gray-900">Search Results ({results.length})</h3>
+                        <h3 className="mb-4 font-bold text-gray-900 dark:text-white">Search Results ({results.length})</h3>
                         {results.length === 0 ? (
                             <div className="text-center text-gray-500 py-10">No products found fitting your criteria.</div>
                         ) : (

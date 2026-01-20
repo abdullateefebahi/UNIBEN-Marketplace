@@ -36,7 +36,7 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
     };
 
     return (
-        <div className="flex min-h-screen flex-col bg-gray-50 pb-20">
+        <div className="flex min-h-screen flex-col bg-gray-50 pb-20 dark:bg-black">
             {/* Header Section */}
             <div className="relative flex h-64 flex-col items-center justify-center bg-gradient-to-r from-[#be123c] to-[#881337] text-white">
                 {!isSignedIn && (
@@ -65,7 +65,7 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
                     <div className="relative">
                         <button
                             onClick={() => setIsModalOpen(true)}
-                            className="relative h-24 w-24 rounded-full border-4 border-yellow-400 bg-gray-200 shadow-xl overflow-hidden transition-transform hover:scale-105 active:scale-95 flex items-center justify-center"
+                            className="relative h-24 w-24 rounded-full border-4 border-yellow-400 bg-gray-200 shadow-xl overflow-hidden transition-transform hover:scale-105 active:scale-95 flex items-center justify-center dark:bg-neutral-800"
                         >
                             {hasAvatar ? (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -146,33 +146,33 @@ export default function ProfileView({ isSignedIn, profile, onLogout, onAvatarUpl
             )}
 
             {/* Menu Card */}
-            <div className="relative z-10 mx-6 -mt-10 rounded-xl bg-white px-2 py-2 shadow-sm">
-                <button className="flex w-full items-center gap-4 border-b border-gray-100 p-4 transition-colors hover:bg-gray-50">
+            <div className="relative z-10 mx-6 -mt-10 rounded-xl bg-white px-2 py-2 shadow-sm dark:bg-neutral-900">
+                <button className="flex w-full items-center gap-4 border-b border-gray-100 p-4 transition-colors hover:bg-gray-50 dark:border-neutral-800 dark:hover:bg-neutral-800">
                     <div className="relative">
                         <Mail className="h-5 w-5 text-gray-600" />
                         {isSignedIn && <span className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center rounded-full bg-red-500 text-[8px] text-white">3</span>}
                     </div>
-                    <span className="text-sm font-medium text-gray-700">Inbox {isSignedIn ? "(3)" : ""}</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-200">Inbox {isSignedIn ? "(3)" : ""}</span>
                 </button>
 
-                <button className="flex w-full items-center gap-4 border-b border-gray-100 p-4 transition-colors hover:bg-gray-50">
+                <button className="flex w-full items-center gap-4 border-b border-gray-100 p-4 transition-colors hover:bg-gray-50 dark:border-neutral-800 dark:hover:bg-neutral-800">
                     <Clock className="h-5 w-5 text-gray-600" />
-                    <span className="text-sm font-medium text-gray-700">Transaction History</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-200">Transaction History</span>
                 </button>
 
-                <Link href="/preferences" className="flex w-full items-center gap-4 p-4 transition-colors hover:bg-gray-50">
+                <Link href="/preferences" className="flex w-full items-center gap-4 p-4 transition-colors hover:bg-gray-50 dark:hover:bg-neutral-800">
                     <Settings className="h-5 w-5 text-gray-600" />
-                    <span className="text-sm font-medium text-gray-700">Preferences</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-200">Preferences</span>
                 </Link>
             </div>
 
             {/* Active Listings */}
             <div className="mt-6 px-6">
-                <h3 className="mb-3 text-sm font-semibold text-gray-900">My Active Listings</h3>
+                <h3 className="mb-3 text-sm font-semibold text-gray-900 dark:text-white">My Active Listings</h3>
                 <div className="grid grid-cols-4 gap-2">
                     {listings.map((item) => (
                         <div key={item} className="aspect-square w-full overflow-hidden rounded-md bg-gray-200">
-                            <div className={`h-full w-full ${item % 2 === 0 ? 'bg-zinc-300' : 'bg-zinc-400'}`}></div>
+                            <div className={`h-full w-full ${item % 2 === 0 ? 'bg-zinc-300 dark:bg-zinc-700' : 'bg-zinc-400 dark:bg-zinc-800'}`}></div>
                         </div>
                     ))}
                 </div>
