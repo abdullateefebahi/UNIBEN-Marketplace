@@ -8,6 +8,7 @@ import Header from "./components/Header";
 import CategoryFilter from "./components/CategoryFilter";
 import ProductCard from "./components/ProductCard";
 import BottomNav from "./components/BottomNav";
+import Loading from "./components/Loading";
 
 
 interface Product {
@@ -142,9 +143,7 @@ export default function Home() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-10">
-            <span className="text-gray-400">Loading deals...</span>
-          </div>
+          <Loading />
         ) : products.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-10 text-center">
             <span className="text-gray-500">No products found for {activeCategory}</span>

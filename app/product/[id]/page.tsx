@@ -7,6 +7,7 @@ import { createClient } from "@/utilities/supabase/client";
 import Header from "../../components/Header";
 import BottomNav from "../../components/BottomNav";
 import { MapPin, User, ArrowLeft, ShoppingCart, Check, ShieldCheck } from "lucide-react";
+import Loading from "../../components/Loading";
 
 interface Product {
     id: string;
@@ -105,16 +106,12 @@ export default function ProductPage() {
         return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(price);
     };
 
+
+
     if (loading) {
-        return (
-            <div className="flex min-h-screen flex-col bg-gray-50">
-                <Header />
-                <div className="flex flex-1 items-center justify-center">
-                    <span className="text-gray-400 animate-pulse">Loading product...</span>
-                </div>
-            </div>
-        );
+        return <Loading />;
     }
+
 
     if (!product) {
         return (
